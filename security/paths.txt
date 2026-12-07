@@ -1,0 +1,59 @@
+=== http body
+HTTP/1.1 500 Internal Server Error
+Server: Pingora
+Date: Mon, 07 Dec 2026 00:36:23 GMT
+Content-Length: 0
+Cache-Control: private, no-store
+Connection: close
+
+
+=== playground CORS preflight evil origin
+HTTP/2 400 
+vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network
+access-control-allow-methods: GET, POST, OPTIONS
+access-control-max-age: 600
+access-control-allow-headers: Accept, Accept-Language, Content-Language, Content-Type, X-Playground-Request, X-Turnstile-Token
+access-control-allow-credentials: true
+HTTP/2 404 
+access-control-allow-credentials: true
+vary: Origin
+=== common doc/debug paths (GET, status + size only)
+https://api.fortyguard.com/docs 404 22B
+https://api.fortyguard.com/redoc 404 22B
+https://api.fortyguard.com/openapi.json 404 22B
+https://api.fortyguard.com/v1/openapi.json 401 138B
+https://api.fortyguard.com/health 200 120B
+https://api.fortyguard.com/healthz 404 75B
+https://api.fortyguard.com/metrics 401 138B
+https://api.fortyguard.com/robots.txt 401 138B
+https://api.fortyguard.com/.well-known/oauth-protected-resource 403 146B
+https://api.fortyguard.com/.well-known/oauth-authorization-server 403 146B
+https://api.fortyguard.com/.well-known/security.txt 403 146B
+https://tos-playground-api.fortyguard.com/docs 200 1024B
+https://tos-playground-api.fortyguard.com/redoc 200 906B
+https://tos-playground-api.fortyguard.com/openapi.json 200 10162B
+https://tos-playground-api.fortyguard.com/v1/openapi.json 404 22B
+https://tos-playground-api.fortyguard.com/health 200 46B
+https://tos-playground-api.fortyguard.com/healthz 404 22B
+https://tos-playground-api.fortyguard.com/metrics 404 22B
+https://tos-playground-api.fortyguard.com/robots.txt 404 22B
+https://tos-playground-api.fortyguard.com/.well-known/oauth-protected-resource 404 22B
+https://tos-playground-api.fortyguard.com/.well-known/oauth-authorization-server 404 22B
+https://tos-playground-api.fortyguard.com/.well-known/security.txt 404 22B
+https://tos-mcp.app.fortyguard.com/docs 404 9B
+https://tos-mcp.app.fortyguard.com/redoc 404 9B
+https://tos-mcp.app.fortyguard.com/openapi.json 404 9B
+https://tos-mcp.app.fortyguard.com/v1/openapi.json 404 9B
+https://tos-mcp.app.fortyguard.com/health 200 56B
+https://tos-mcp.app.fortyguard.com/healthz 404 9B
+https://tos-mcp.app.fortyguard.com/metrics 404 9B
+https://tos-mcp.app.fortyguard.com/robots.txt 404 9B
+https://tos-mcp.app.fortyguard.com/.well-known/oauth-protected-resource 404 9B
+https://tos-mcp.app.fortyguard.com/.well-known/oauth-authorization-server 404 9B
+https://tos-mcp.app.fortyguard.com/.well-known/security.txt 404 9B
+docs/robots.txt 200 text/html
+dash/robots.txt 200 text/html
+docs/.well-known/security.txt 200 text/html
+dash/.well-known/security.txt 200 text/html
+docs/sitemap.xml 200 text/html
+dash/sitemap.xml 200 text/html

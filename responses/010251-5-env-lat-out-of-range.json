@@ -1,0 +1,1 @@
+{"error":true,"status_code":422,"message":"Field 'latitude' is invalid: Input should be less than or equal to 90","field":"latitude","detail":[{"type":"less_than_equal","loc":["body","latitude"],"msg":"Input should be less than or equal to 90","input":123.4,"ctx":{"le":90.0}}]}

@@ -1,0 +1,42 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"result\":{\"tool\":\"heatmap_read\",\"value\":{\"status\":\"completed\",\"heatmap_id\":\"08ec7429-f937-4525-a806-e0779dee29ce\",\"temperature_unit\":\"celsius\",\"stats\":{\"temperature_stats\":{\"minimum_celsius\":38.6964,\"maximum_celsius\":38.8185,\"mean_celsius\":38.75012371794872,\"standard_deviation_celsius\":0.037692177869410884}},\"mean_temperature_celsius\":38.75012371794872},\"heatmap_id\":\"08ec7429-f937-4525-a806-e0779dee29ce\",\"activity_id\":\"08ec7429-f937-4525-a806-e0779dee29ce\",\"evidence\":[],\"warnings\":[]},\"trace\":{\"trace_id\":\"93a3d1e7709c\",\"tool\":\"heatmap_read\",\"plan_type\":\"premium\",\"decision\":\"allow\",\"status\":\"ok\",\"latency_ms\":990,\"cost_credits\":0}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "result": {
+      "tool": "heatmap_read",
+      "value": {
+        "status": "completed",
+        "heatmap_id": "08ec7429-f937-4525-a806-e0779dee29ce",
+        "temperature_unit": "celsius",
+        "stats": {
+          "temperature_stats": {
+            "minimum_celsius": 38.6964,
+            "maximum_celsius": 38.8185,
+            "mean_celsius": 38.75012371794872,
+            "standard_deviation_celsius": 0.037692177869410884
+          }
+        },
+        "mean_temperature_celsius": 38.75012371794872
+      },
+      "heatmap_id": "08ec7429-f937-4525-a806-e0779dee29ce",
+      "activity_id": "08ec7429-f937-4525-a806-e0779dee29ce",
+      "evidence": [],
+      "warnings": []
+    },
+    "trace": {
+      "trace_id": "93a3d1e7709c",
+      "tool": "heatmap_read",
+      "plan_type": "premium",
+      "decision": "allow",
+      "status": "ok",
+      "latency_ms": 990,
+      "cost_credits": 0
+    }
+  },
+  "isError": false
+}

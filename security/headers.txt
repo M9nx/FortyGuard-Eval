@@ -1,0 +1,46 @@
+=================== GET https://api.fortyguard.com/
+HTTP/2 401 
+server: envoy
+access-control-allow-origin: *
+x-envoy-upstream-service-time: 2
+body: {"error":true,"status_code":401,"details":{"message":"Missing required 'api-key' header. Send your key in the 'api-key' request header."}}
+=================== GET https://api.fortyguard.com/v1/status/x
+HTTP/2 401 
+server: envoy
+access-control-allow-origin: *
+x-envoy-upstream-service-time: 1
+body: {"error":true,"status_code":401,"details":{"message":"Missing required 'api-key' header. Send your key in the 'api-key' request header."}}
+=================== GET https://docs-api.fortyguard.com/
+HTTP/2 200 
+server: envoy
+x-envoy-upstream-service-time: 0
+body: <!doctype html> <html lang="en" data-beasties-container> <head>   <meta charset="utf-8">   <title>FortyGuard API</title>   <base href="/">   <meta name="viewport" content="width=device-width, initial-
+=================== GET https://dashboard.fortyguard.com/login
+HTTP/2 200 
+server: envoy
+x-envoy-upstream-service-time: 1
+body: <!DOCTYPE html> <html lang="en" data-beasties-container>  <head>   <meta charset="utf-8">   <title>Temperature Dashboard™</title>   <base href="/">   <meta name="viewport" content="width=device-widt
+=================== GET https://tos-mcp.app.fortyguard.com/mcp
+HTTP/2 405 
+server: envoy
+x-envoy-upstream-service-time: 0
+body: Method Not Allowed
+=================== GET https://tos-playground-api.fortyguard.com/
+HTTP/2 404 
+server: envoy
+access-control-allow-credentials: true
+x-envoy-upstream-service-time: 1
+body: {"detail":"Not Found"}
+=================== CORS preflight api env_params from evil origin
+HTTP/2 200 
+access-control-allow-origin: *
+access-control-allow-methods: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT
+access-control-max-age: 600
+access-control-allow-headers: api-key,content-type
+=================== CORS preflight mcp
+HTTP/2 405 
+=================== HTTP->HTTPS
+api.fortyguard.com http: 500 -> 
+docs-api.fortyguard.com http: 500 -> 
+dashboard.fortyguard.com http: 500 -> 
+tos-mcp.app.fortyguard.com http: 500 -> 

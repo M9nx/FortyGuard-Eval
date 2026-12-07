@@ -1,0 +1,6 @@
+MCP tool params that look like URL/file/remote inputs:
+  heatmap notify_by_email | {"default": false, "title": "Notify By Email", "type": "boolean"}
+  monitoring notifications | {"anyOf": [{"additionalProperties": false, "properties": {"email": {"items": {"type": "string"}, "maxItems": 20, "title": "Email", "type": "array"}, "sms": {"items": {"type": "string"}, "maxItems": 20, "title": "Sms", "type": "array"}, "wha
+  monitoring notifications.email | {"items": {"type": "string"}, "maxItems": 20, "title": "Email", "type": "array"}
+  monitoring file_type | {"anyOf": [{"enum": ["pdf", "docx"], "type": "string"}, {"type": "null"}], "default": null, "title": "File Type"}
+  report notify_by_email | {"default": false, "title": "Notify By Email", "type": "boolean"}

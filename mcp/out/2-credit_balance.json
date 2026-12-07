@@ -1,0 +1,12 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"result\":{\"tool\":\"credit_balance\",\"value\":{\"available_credits\":940040},\"evidence\":[],\"warnings\":[]},\"trace\":{\"trace_id\":\"ec9e3e005987\",\"tool\":\"credit_balance\",\"plan_type\":\"premium\",\"decision\":\"allow\",\"status\":\"ok\",\"latency_ms\":430,\"cost_credits\":0}}"
+    }
+  ],
+  "structuredContent": {
+    "available_credits": 940040
+  },
+  "isError": false
+}

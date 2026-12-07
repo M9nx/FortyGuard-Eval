@@ -1,0 +1,29 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"error\":{\"category\":\"no_coverage\",\"message\":\"FortyGuard currently provides data only for supported regions within the United States. The requested location is outside supported U.S. coverage. Availability within the United States also depends on the tool, location, date, and data source.\",\"retriable\":false,\"code\":\"OUT_OF_COVERAGE\",\"field\":\"latitude\"},\"trace\":{\"trace_id\":\"1cd37f7bbc20\",\"tool\":\"env_params\",\"plan_type\":\"premium\",\"decision\":\"allow\",\"status\":\"error\",\"latency_ms\":294,\"error\":\"no_coverage\"},\"message\":\"FortyGuard currently provides data only for supported regions within the United States. The requested location is outside supported U.S. coverage. Availability within the United States also depends on the tool, location, date, and data source.\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "error": {
+      "category": "no_coverage",
+      "message": "FortyGuard currently provides data only for supported regions within the United States. The requested location is outside supported U.S. coverage. Availability within the United States also depends on the tool, location, date, and data source.",
+      "retriable": false,
+      "code": "OUT_OF_COVERAGE",
+      "field": "latitude"
+    },
+    "trace": {
+      "trace_id": "1cd37f7bbc20",
+      "tool": "env_params",
+      "plan_type": "premium",
+      "decision": "allow",
+      "status": "error",
+      "latency_ms": 294,
+      "error": "no_coverage"
+    },
+    "message": "FortyGuard currently provides data only for supported regions within the United States. The requested location is outside supported U.S. coverage. Availability within the United States also depends on the tool, location, date, and data source."
+  },
+  "isError": true
+}

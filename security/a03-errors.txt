@@ -1,0 +1,87 @@
+== malformed JSON
+{"error":true,"status_code":422,"message":"Field '17' is invalid: JSON decode error","field":"17","detail":[{"type":"json_invalid","loc":["body",17],"msg":"JSON decode error","input":{},"ctx":{"error":"Expecting property name enclosed in double quotes"}}]}
+__HTTP 422 1.344820s
+
+== wrong content-type text/plain
+{"error":true,"message":"Something went wrong on our side. Please try again in a moment, or contact support@fortyguard.com if it keeps failing."}
+__HTTP 500 1.622244s
+
+== SQL-ish quote in start_date
+{"error":true,"message":"Something went wrong on our side. Please try again in a moment, or contact support@fortyguard.com if it keeps failing."}
+__HTTP 500 1.505097s
+
+== script tag in start_time
+{"error":true,"message":"Something went wrong on our side. Please try again in a moment, or contact support@fortyguard.com if it keeps failing."}
+__HTTP 500 1.641260s
+
+== start_date 2025-02-30 (invalid calendar date)
+{"error":true,"message":"Something went wrong on our side. Please try again in a moment, or contact support@fortyguard.com if it keeps failing."}
+__HTTP 500 1.265903s
+
+== start_time 25:61
+{"error":true,"message":"Something went wrong on our side. Please try again in a moment, or contact support@fortyguard.com if it keeps failing."}
+__HTTP 500 1.521384s
+
+== filter_type 99
+{"error":true,"status_code":422,"message":"Field 'date_time.filter_type' is invalid: Input should be 1, 2, 3 or 4","field":"date_time.filter_type","detail":[{"type":"literal_error","loc":["body","date_time","filter_type"],"msg":"Input should be 1, 2, 3 or 4","input":99,"ctx":{"expected":"1, 2, 3 or 4"}}]}
+__HTTP 422 1.411592s
+
+== status id with SQL chars (url-encoded)
+{"error":true,"status_code":404,"details":{"message":"No activity found for the provided activity_id."}}
+__HTTP 404 1.451509s
+
+== status id path traversal ..%2F
+{"error":true,"status_code":404,"details":{"message":"No activity found for the provided activity_id."}}
+__HTTP 404 1.278300s
+
+== status id 5000 chars
+{"error":true,"status_code":404,"details":{"message":"No activity found for the provided activity_id."}}
+__HTTP 404 1.370380s
+
+== key with SQL chars
+{"error":true,"status_code":401,"details":{"message":"Invalid or unknown API key."}}
+__HTTP 401 1.225239s
+
+== key 10k chars
+<html>
+<head><title>400 Request Header Or Cookie Too Large</title></head>
+<body>
+<center><h1>400 Bad Request</h1></center>
+<center>Request Header Or Cookie Too Large</center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+__HTTP 400 1.024387s
+
+== usage endpoint empty body
+{"error":true,"status_code":422,"message":"Field 'api_key' is required.","field":"api_key","detail":[{"type":"missing","loc":["body","api_key"],"msg":"Field required","input":{}}]}
+__HTTP 422 1.133494s
+
+== usage endpoint api_key as object
+{"error":true,"status_code":422,"message":"Field 'api_key' is invalid: Input should be a valid string","field":"api_key","detail":[{"type":"string_type","loc":["body","api_key"],"msg":"Input should be a valid string","input":{"$ne":null}}]}
+__HTTP 422 1.210007s
+
+environment: line 3: /usr/bin/curl: Argument list too long
+== usage endpoint 200KB body
+
+
+== generate-free-key GET (method check only, no POST)
+{"detail":"Method Not Allowed"}
+__HTTP 405 1.201334s
+
+== unknown route with key
+{"error":true,"status_code":404,"details":{"message":"Endpoint not found"}}
+__HTTP 404 1.197693s
+
+== TRACE method
+<html>
+<head><title>405 Not Allowed</title></head>
+<body>
+<center><h1>405 Not Allowed</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+__HTTP 405 1.109623s
+

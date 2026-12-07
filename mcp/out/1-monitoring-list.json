@@ -1,0 +1,32 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"result\":{\"tool\":\"monitoring\",\"value\":{\"operation\":\"list_monitors\",\"status\":\"completed\",\"monitors\":[],\"has_more\":false},\"evidence\":[],\"warnings\":[]},\"trace\":{\"trace_id\":\"235be03a1038\",\"tool\":\"monitoring\",\"plan_type\":\"premium\",\"decision\":\"allow\",\"status\":\"ok\",\"latency_ms\":458,\"cost_credits\":0}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "result": {
+      "tool": "monitoring",
+      "value": {
+        "operation": "list_monitors",
+        "status": "completed",
+        "monitors": [],
+        "has_more": false
+      },
+      "evidence": [],
+      "warnings": []
+    },
+    "trace": {
+      "trace_id": "235be03a1038",
+      "tool": "monitoring",
+      "plan_type": "premium",
+      "decision": "allow",
+      "status": "ok",
+      "latency_ms": 458,
+      "cost_credits": 0
+    }
+  },
+  "isError": false
+}

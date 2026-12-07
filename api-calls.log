@@ -1,0 +1,420 @@
+##### run started 2026-12-07 01:02:33 EET section=usage
+=== [010233-1] usage-valid
+time:    2026-12-07 01:02:34 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/system/fetch-api-key-usage' -H 'Content-Type: application/json' -d '{"api_key":"$FG_API_KEY"}'
+status:  HTTP 200   latency: 1.276765s   size: 914 bytes   file: responses/010233-1-usage-valid.json
+body:    {"api_key":null,"subscription_id":"sub_ds42ok3v1p","plan_details":{"plan_type":"Premium","cycle_type":"One-Time","subscription_start_date":"Dec 06, 2026","billing_period":"Dec 06, 2026 – Jan 05, 2027","active":true,"credits_reset_date":"Jan 05, 2027"},"api_key_details":{"status":"active","valid":true,"expiry_date":"2027-01-05T22:59:30.637882Z","api_access_available":true},"credit_summary":{"total_available_credits":1000000,"cycle_credits_used":0,"cycle_remaining_credits":1000000,"cycle_usage_percentage":0.0,"total_credits_used":0,"total_remaining_credits":1000000},"activity_breakdown":[{"name":"Unused Credits","credits":1000000,"count":0,"percentage":100.0}],"credits_by_product":{"api":0,"
+
+=== [010234-2] usage-badkey
+time:    2026-12-07 01:02:35 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/system/fetch-api-key-usage' -H 'Content-Type: application/json' -d '{"api_key":"invalid-key-123"}'
+status:  HTTP 500   latency: 1.404609s   size: 57 bytes   file: responses/010234-2-usage-badkey.json
+body:    {"error":true,"message":"Unable to fetch API key usage."}
+
+##### run started 2026-12-07 01:02:46 EET section=validation
+=== [010246-1] env-invalid-key
+time:    2026-12-07 01:02:47 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: invalid-key-123' -H 'Content-Type: application/json' -d '{"latitude":33.4484,"longitude":-112.074,"temperature":35,"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1}}'
+status:  HTTP 401   latency: 0.982148s   size: 84 bytes   file: responses/010246-1-env-invalid-key.json
+body:    {"error":true,"status_code":401,"details":{"message":"Invalid or unknown API key."}}
+
+=== [010247-2] env-no-key
+time:    2026-12-07 01:02:49 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'Content-Type: application/json' -d '{"latitude":33.4484,"longitude":-112.074,"temperature":35,"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1}}'
+status:  HTTP 401   latency: 1.193763s   size: 138 bytes   file: responses/010247-2-env-no-key.json
+body:    {"error":true,"status_code":401,"details":{"message":"Missing required 'api-key' header. Send your key in the 'api-key' request header."}}
+
+=== [010249-3] env-empty-body
+time:    2026-12-07 01:02:50 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{}'
+status:  HTTP 422   latency: 1.331640s   size: 425 bytes   file: responses/010249-3-env-empty-body.json
+body:    {"error":true,"status_code":422,"message":"Field 'latitude' is required.","field":"latitude","detail":[{"type":"missing","loc":["body","latitude"],"msg":"Field required","input":{}},{"type":"missing","loc":["body","longitude"],"msg":"Field required","input":{}},{"type":"missing","loc":["body","temperature"],"msg":"Field required","input":{}},{"type":"missing","loc":["body","date_time"],"msg":"Field required","input":{}}]}
+
+=== [010250-4] env-missing-temperature
+time:    2026-12-07 01:02:51 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":33.4484,"longitude":-112.074,"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1}}'
+status:  HTTP 422   latency: 1.429977s   size: 308 bytes   file: responses/010250-4-env-missing-temperature.json
+body:    {"error":true,"status_code":422,"message":"Field 'temperature' is required.","field":"temperature","detail":[{"type":"missing","loc":["body","temperature"],"msg":"Field required","input":{"latitude":33.4484,"longitude":-112.074,"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1}}}]}
+
+=== [010251-5] env-lat-out-of-range
+time:    2026-12-07 01:02:53 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":123.4,"longitude":-112.074,"temperature":35,"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1}}'
+status:  HTTP 422   latency: 1.368832s   size: 278 bytes   file: responses/010251-5-env-lat-out-of-range.json
+body:    {"error":true,"status_code":422,"message":"Field 'latitude' is invalid: Input should be less than or equal to 90","field":"latitude","detail":[{"type":"less_than_equal","loc":["body","latitude"],"msg":"Input should be less than or equal to 90","input":123.4,"ctx":{"le":90.0}}]}
+
+=== [010253-6] env-non-us-cairo
+time:    2026-12-07 01:02:54 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":30.0444,"longitude":31.2357,"temperature":35,"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1}}'
+status:  HTTP 400   latency: 1.330401s   size: 332 bytes   file: responses/010253-6-env-non-us-cairo.json
+body:    {"error":true,"status_code":400,"message":"FortyGuard currently provides data only for supported regions within the United States. The requested location is outside supported U.S. coverage. Availability within the United States also depends on the tool, location, date, and data source.","field":"latitude","code":"OUT_OF_COVERAGE"}
+
+=== [010254-7] env-non-us-london
+time:    2026-12-07 01:02:56 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":51.5072,"longitude":-0.1276,"temperature":20,"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1}}'
+status:  HTTP 400   latency: 1.659391s   size: 332 bytes   file: responses/010254-7-env-non-us-london.json
+body:    {"error":true,"status_code":400,"message":"FortyGuard currently provides data only for supported regions within the United States. The requested location is outside supported U.S. coverage. Availability within the United States also depends on the tool, location, date, and data source.","field":"latitude","code":"OUT_OF_COVERAGE"}
+
+=== [010256-8] env-bad-date-format
+time:    2026-12-07 01:02:57 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":33.4484,"longitude":-112.074,"temperature":35,"date_time":{"start_date":"20-09-2025","start_time":"14:00","filter_type":1}}'
+status:  HTTP 500   latency: 1.551115s   size: 145 bytes   file: responses/010256-8-env-bad-date-format.json
+body:    {"error":true,"message":"Something went wrong on our side. Please try again in a moment, or contact support@fortyguard.com if it keeps failing."}
+
+=== [010257-9] env-future-date
+time:    2026-12-07 01:02:59 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":33.4484,"longitude":-112.074,"temperature":35,"date_time":{"start_date":"2030-01-01","start_time":"14:00","filter_type":1}}'
+status:  HTTP 400   latency: 1.454682s   size: 201 bytes   file: responses/010257-9-env-future-date.json
+body:    {"error":true,"status_code":400,"message":"Field 'date_time.start_date' (2030-01-01) is in the future. Requests must be for a past or present date.","field":"date_time.start_date","code":"NO_COVERAGE"}
+
+=== [010259-10] env-bad-analysis-name
+time:    2026-12-07 01:03:00 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":33.4484,"longitude":-112.074,"temperature":35,"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1},"analysis":["nonsense"]}'
+status:  HTTP 422   latency: 1.266785s   size: 1638 bytes   file: responses/010259-10-env-bad-analysis-name.json
+body:    {"error":true,"status_code":422,"message":"Field 'analysis.0' is invalid: Input should be 'heat_index_celsius', 'apparent_temperature_celsius', 'wet_bulb_temperature_celsius', 'relative_humidity_percent', 'precipitation_mm', 'cloud_cover_octas', 'aqi_us', 'aqi_us_pm25', 'aqi_us_pm10', 'aqi_us_no2', 'aqi_us_o3', 'aqi_us_so2', 'elevation_meters', 'air_quality:idx', 'air_quality_no2:idx', 'air_quality_o3:idx', 'air_quality_pm2p5:idx', 'air_quality_pm10:idx', 'air_quality_so2:idx', 'aqi_us_co', 'methane_ppb', 'co2_ppm', 'elevation' or 'solar_irradiance'","field":"analysis.0","detail":[{"type":"literal_error","loc":["body","analysis",0],"msg":"Input should be 'heat_index_celsius', 'apparent_tempe
+
+=== [010300-11] env-temperature-as-string
+time:    2026-12-07 01:03:01 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":33.4484,"longitude":-112.074,"temperature":"hot","date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1}}'
+status:  HTTP 422   latency: 1.303725s   size: 319 bytes   file: responses/010300-11-env-temperature-as-string.json
+body:    {"error":true,"status_code":422,"message":"Field 'temperature' is invalid: Input should be a valid number, unable to parse string as a number","field":"temperature","detail":[{"type":"float_parsing","loc":["body","temperature"],"msg":"Input should be a valid number, unable to parse string as a number","input":"hot"}]}
+
+=== [010301-12] status-unknown-id
+time:    2026-12-07 01:03:03 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/does-not-exist' -H 'api-key: $FG_API_KEY'
+status:  HTTP 404   latency: 1.493744s   size: 104 bytes   file: responses/010301-12-status-unknown-id.json
+body:    {"error":true,"status_code":404,"details":{"message":"No activity found for the provided activity_id."}}
+
+=== [010303-13] status-no-key
+time:    2026-12-07 01:03:04 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/does-not-exist'
+status:  HTTP 401   latency: 0.844961s   size: 138 bytes   file: responses/010303-13-status-no-key.json
+body:    {"error":true,"status_code":401,"details":{"message":"Missing required 'api-key' header. Send your key in the 'api-key' request header."}}
+
+=== [010304-14] heatmap-open-polygon
+time:    2026-12-07 01:03:05 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/heatmap' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"polygon_aoi":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[-74.017,40.705],[-74.003,40.705],[-74.003,40.718],[-74.017,40.719]]]}}]},"date_time":{"start_date":"2025-07-15","start_time":"14:00","filter_type":1},"granularity":100}'
+status:  HTTP 400   latency: 1.324321s   size: 157 bytes   file: responses/010304-14-heatmap-open-polygon.json
+body:    {"error":true,"status_code":400,"message":"Polygon ring is not closed: the first and last positions must be identical.","field":"polygon_aoi.coordinates[0]"}
+
+=== [010305-15] heatmap-bad-granularity
+time:    2026-12-07 01:03:06 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/heatmap' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"polygon_aoi":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[-74.017,40.705],[-74.003,40.705],[-74.003,40.718],[-74.017,40.718],[-74.017,40.705]]]}}]},"date_time":{"start_date":"2025-07-15","start_time":"14:00","filter_type":1},"granularity":42}'
+status:  HTTP 422   latency: 1.355032s   size: 289 bytes   file: responses/010305-15-heatmap-bad-granularity.json
+body:    {"error":true,"status_code":422,"message":"Field 'granularity' is invalid: Input should be 20, 60, 80 or 100","field":"granularity","detail":[{"type":"literal_error","loc":["body","granularity"],"msg":"Input should be 20, 60, 80 or 100","input":42,"ctx":{"expected":"20, 60, 80 or 100"}}]}
+
+=== [010306-16] routing-same-point
+time:    2026-12-07 01:03:08 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/routing' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"origin":{"lat":40.78,"lon":-73.96},"destination":{"lat":40.78,"lon":-73.96},"departure_time":"2025-07-15T12:00:00Z"}'
+status:  HTTP 500   latency: 1.750273s   size: 145 bytes   file: responses/010306-16-routing-same-point.json
+body:    {"error":true,"message":"Something went wrong on our side. Please try again in a moment, or contact support@fortyguard.com if it keeps failing."}
+
+##### run started 2026-12-07 01:03:12 EET section=envparams
+=== [010312-1] env-phoenix-docs-example
+time:    2026-12-07 01:03:14 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":33.4484,"longitude":-112.074,"temperature":35,"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1}}'
+status:  HTTP 200   latency: 1.822922s   size: 162 bytes   file: responses/010312-1-env-phoenix-docs-example.json
+body:    {"error":false,"status_code":200,"message":"Environment Parameters Analysis Submitted Successfully","data":{"activity_id":"2f99d74c-c076-4065-82c0-cf69190cddf1"}}
+
+=== [010314-2] env-nyc-doc-sample
+time:    2026-12-07 01:03:16 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":40.7128,"longitude":-74.006,"temperature":32.5,"date_time":{"start_date":"2024-07-15","start_time":"14:00","filter_type":1}}'
+status:  HTTP 200   latency: 2.015790s   size: 162 bytes   file: responses/010314-2-env-nyc-doc-sample.json
+body:    {"error":false,"status_code":200,"message":"Environment Parameters Analysis Submitted Successfully","data":{"activity_id":"d7e34d6b-4737-43c1-b1c3-cabe384a6b34"}}
+
+=== [010316-3] env-nyc-3-params
+time:    2026-12-07 01:03:18 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/env_params' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":40.7128,"longitude":-74.006,"temperature":32.5,"date_time":{"start_date":"2025-07-15","filter_type":3},"analysis":["apparent_temperature_celsius","relative_humidity_percent","air_quality:idx"]}'
+status:  HTTP 200   latency: 1.783079s   size: 162 bytes   file: responses/010316-3-env-nyc-3-params.json
+body:    {"error":false,"status_code":200,"message":"Environment Parameters Analysis Submitted Successfully","data":{"activity_id":"0604814e-7fb3-495b-b968-c8b4aba1be4a"}}
+
+=== [010318-4] status-0604814e-7fb3-495b-b968-c8b4aba1be4a
+time:    2026-12-07 01:03:20 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/0604814e-7fb3-495b-b968-c8b4aba1be4a' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.548019s   size: 140 bytes   file: responses/010318-4-status-0604814e-7fb3-495b-b968-c8b4aba1be4a.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"0604814e-7fb3-495b-b968-c8b4aba1be4a","status":"Processing"}}
+
+=== [010325-5] status-0604814e-7fb3-495b-b968-c8b4aba1be4a
+time:    2026-12-07 01:03:26 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/0604814e-7fb3-495b-b968-c8b4aba1be4a' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.679510s   size: 3524 bytes   file: responses/010325-5-status-0604814e-7fb3-495b-b968-c8b4aba1be4a.json
+body:    {"error":false,"status_code":200,"message":"Completed","data":{"activity_id":"0604814e-7fb3-495b-b968-c8b4aba1be4a","status":"Completed","result":{"metadata":{"timezone":"America/New_York","timezone_offset_hours":-4,"time_range":{"start":"2025-07-15T00:00:00-04:00","end":"2025-07-15T23:00:00-04:00","interval":"1h","count":24},"timestamps":["2025-07-15T00:00:00-04:00","2025-07-15T01:00:00-04:00","2025-07-15T02:00:00-04:00","2025-07-15T03:00:00-04:00","2025-07-15T04:00:00-04:00","2025-07-15T05:00:00-04:00","2025-07-15T06:00:00-04:00","2025-07-15T07:00:00-04:00","2025-07-15T08:00:00-04:00","2025-07-15T09:00:00-04:00","2025-07-15T10:00:00-04:00","2025-07-15T11:00:00-04:00","2025-07-15T12:00:00-0
+
+##### run started 2026-12-07 01:03:46 EET section=heatmap
+=== [010346-1] heatmap-nyc-fidi
+time:    2026-12-07 01:03:48 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/heatmap' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"polygon_aoi":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[-74.017,40.705],[-74.003,40.705],[-74.003,40.718],[-74.017,40.718],[-74.017,40.705]]]}}]},"date_time":{"start_date":"2025-07-15","start_time":"14:00","filter_type":1},"granularity":100}'
+status:  HTTP 400   latency: 1.433609s   size: 335 bytes   file: responses/010346-1-heatmap-nyc-fidi.json
+body:    {"error":true,"status_code":400,"message":"FortyGuard currently provides data only for supported regions within the United States. The requested location is outside supported U.S. coverage. Availability within the United States also depends on the tool, location, date, and data source.","field":"polygon_aoi","code":"OUT_OF_COVERAGE"}
+
+=== [010357-1] heatmap-quickstart-exact-2024
+time:    2026-12-07 01:03:59 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/heatmap' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"polygon_aoi":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[-74.0170,40.7050],[-74.0030,40.7050],[-74.0030,40.7180],[-74.0170,40.7180],[-74.0170,40.7050]]]}}]},"date_time":{"start_date":"2024-07-15","start_time":"14:00","filter_type":1},"granularity":100}'
+status:  HTTP 400   latency: 1.357058s   size: 335 bytes   file: responses/010357-1-heatmap-quickstart-exact-2024.json
+body:    {"error":true,"status_code":400,"message":"FortyGuard currently provides data only for supported regions within the United States. The requested location is outside supported U.S. coverage. Availability within the United States also depends on the tool, location, date, and data source.","field":"polygon_aoi","code":"OUT_OF_COVERAGE"}
+
+=== [010359-2] heatmap-create-page-example-barePolygon
+time:    2026-12-07 01:04:01 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/heatmap' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"polygon_aoi":{"type":"Polygon","coordinates":[[[-74.0170,40.7051],[-74.0031,40.7051],[-74.0031,40.7180],[-74.0170,40.7180],[-74.0170,40.7051]]]},"date_time":{"start_date":"2024-07-15","start_time":"14:00","filter_type":1},"granularity":100}'
+status:  HTTP 200   latency: 1.933698s   size: 138 bytes   file: responses/010359-2-heatmap-create-page-example-barePolygon.json
+body:    {"error":false,"status_code":200,"message":"Heatmap Submitted Successfully","data":{"activity_id":"2645daec-873c-45a1-bb9a-34335552f377"}}
+
+=== [010401-3] heatmap-phoenix-fc
+time:    2026-12-07 01:04:03 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/heatmap' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"polygon_aoi":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[-112.080,33.440],[-112.065,33.440],[-112.065,33.452],[-112.080,33.452],[-112.080,33.440]]]}}]},"date_time":{"start_date":"2025-09-20","start_time":"14:00","filter_type":1},"granularity":100}'
+status:  HTTP 200   latency: 2.599709s   size: 138 bytes   file: responses/010401-3-heatmap-phoenix-fc.json
+body:    {"error":false,"status_code":200,"message":"Heatmap Submitted Successfully","data":{"activity_id":"9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb"}}
+
+=== [010414-1] status-2645daec-873c-45a1-bb9a-34335552f377
+time:    2026-12-07 01:04:15 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/2645daec-873c-45a1-bb9a-34335552f377' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.469304s   size: 140 bytes   file: responses/010414-1-status-2645daec-873c-45a1-bb9a-34335552f377.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"2645daec-873c-45a1-bb9a-34335552f377","status":"Processing"}}
+
+=== [010420-2] status-2645daec-873c-45a1-bb9a-34335552f377
+time:    2026-12-07 01:04:22 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/2645daec-873c-45a1-bb9a-34335552f377' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 2.047044s   size: 61725 bytes   file: responses/010420-2-status-2645daec-873c-45a1-bb9a-34335552f377.json
+body:    {"error":false,"status_code":200,"message":"Completed","data":{"activity_id":"2645daec-873c-45a1-bb9a-34335552f377","status":"Completed","result":{"map_data":{"type":"FeatureCollection","features":[{"id":"0","type":"Feature","properties":{"tile_id":0,"average_temperature":31.9139,"min_temperature":31.9139,"max_temperature":31.9139},"geometry":{"type":"Polygon","coordinates":[[[-74.01648419268754,40.70661795204835],[-74.01529861633273,40.70660784449386],[-74.01528562085194,40.70749004677328],[-74.0164712128471,40.707500154640485],[-74.01648419268754,40.70661795204835]]]}},{"id":"1","type":"Feature","properties":{"tile_id":1,"average_temperature":31.8886,"min_temperature":31.8886,"max_temperat
+
+=== [010422-3] status-9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb
+time:    2026-12-07 01:04:24 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.681579s   size: 140 bytes   file: responses/010422-3-status-9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb","status":"Processing"}}
+
+=== [010429-4] status-9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb
+time:    2026-12-07 01:04:31 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.454189s   size: 140 bytes   file: responses/010429-4-status-9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb","status":"Processing"}}
+
+=== [010436-5] status-9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb
+time:    2026-12-07 01:04:38 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 2.148069s   size: 64585 bytes   file: responses/010436-5-status-9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb.json
+body:    {"error":false,"status_code":200,"message":"Completed","data":{"activity_id":"9ae1b280-14bf-4b18-97c8-7a2c29ae4ddb","status":"Completed","result":{"map_data":{"type":"FeatureCollection","features":[{"id":"0","type":"Feature","properties":{"tile_id":0,"average_temperature":38.8094,"min_temperature":38.8094,"max_temperature":38.8094},"geometry":{"type":"Polygon","coordinates":[[[-112.07755760731571,33.439905730352415],[-112.07650190069799,33.439914899766805],[-112.07651333707328,33.44084082319304],[-112.07756905490115,33.44083165345822],[-112.07755760731571,33.439905730352415]]]}},{"id":"1","type":"Feature","properties":{"tile_id":1,"average_temperature":38.7989,"min_temperature":38.7989,"max_
+
+=== [010438-6] heatmap-FC-with-createpage-coords
+time:    2026-12-07 01:04:40 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/heatmap' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"polygon_aoi":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{},"geometry":{"type":"Polygon","coordinates":[[[-74.0170,40.7051],[-74.0031,40.7051],[-74.0031,40.7180],[-74.0170,40.7180],[-74.0170,40.7051]]]}}]},"date_time":{"start_date":"2024-07-15","start_time":"14:00","filter_type":1},"granularity":100}'
+status:  HTTP 200   latency: 1.866920s   size: 138 bytes   file: responses/010438-6-heatmap-FC-with-createpage-coords.json
+body:    {"error":false,"status_code":200,"message":"Heatmap Submitted Successfully","data":{"activity_id":"6f52c1e3-ea84-465a-bbd0-868d13dc9acb"}}
+
+=== [010448-1] status-6f52c1e3-ea84-465a-bbd0-868d13dc9acb
+time:    2026-12-07 01:04:50 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/6f52c1e3-ea84-465a-bbd0-868d13dc9acb' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.193350s   size: 140 bytes   file: responses/010448-1-status-6f52c1e3-ea84-465a-bbd0-868d13dc9acb.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"6f52c1e3-ea84-465a-bbd0-868d13dc9acb","status":"Processing"}}
+
+=== [010455-2] status-6f52c1e3-ea84-465a-bbd0-868d13dc9acb
+time:    2026-12-07 01:04:57 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/6f52c1e3-ea84-465a-bbd0-868d13dc9acb' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 2.246176s   size: 61725 bytes   file: responses/010455-2-status-6f52c1e3-ea84-465a-bbd0-868d13dc9acb.json
+body:    {"error":false,"status_code":200,"message":"Completed","data":{"activity_id":"6f52c1e3-ea84-465a-bbd0-868d13dc9acb","status":"Completed","result":{"map_data":{"type":"FeatureCollection","features":[{"id":"0","type":"Feature","properties":{"tile_id":0,"average_temperature":31.9139,"min_temperature":31.9139,"max_temperature":31.9139},"geometry":{"type":"Polygon","coordinates":[[[-74.01648419268754,40.70661795204835],[-74.01529861633273,40.70660784449386],[-74.01528562085194,40.70749004677328],[-74.0164712128471,40.707500154640485],[-74.01648419268754,40.70661795204835]]]}},{"id":"1","type":"Feature","properties":{"tile_id":1,"average_temperature":31.8886,"min_temperature":31.8886,"max_temperat
+
+=== [010457-3] routing-nyc
+time:    2026-12-07 01:04:59 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/routing' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"origin":{"lat":40.7812,"lon":-73.9665},"destination":{"lat":40.758,"lon":-73.9855},"departure_time":"2025-07-15T12:00:00Z"}'
+status:  HTTP 200   latency: 2.033598s   size: 138 bytes   file: responses/010457-3-routing-nyc.json
+body:    {"error":false,"status_code":200,"message":"Routing Submitted Successfully","data":{"activity_id":"863966df-dee5-47db-968a-7f2864f05e20"}}
+
+=== [010459-4] status-863966df-dee5-47db-968a-7f2864f05e20
+time:    2026-12-07 01:05:01 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/863966df-dee5-47db-968a-7f2864f05e20' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.655011s   size: 140 bytes   file: responses/010459-4-status-863966df-dee5-47db-968a-7f2864f05e20.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"863966df-dee5-47db-968a-7f2864f05e20","status":"Processing"}}
+
+=== [010506-5] status-863966df-dee5-47db-968a-7f2864f05e20
+time:    2026-12-07 01:05:07 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/863966df-dee5-47db-968a-7f2864f05e20' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.547019s   size: 140 bytes   file: responses/010506-5-status-863966df-dee5-47db-968a-7f2864f05e20.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"863966df-dee5-47db-968a-7f2864f05e20","status":"Processing"}}
+
+=== [010512-6] status-863966df-dee5-47db-968a-7f2864f05e20
+time:    2026-12-07 01:05:14 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/863966df-dee5-47db-968a-7f2864f05e20' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.373270s   size: 140 bytes   file: responses/010512-6-status-863966df-dee5-47db-968a-7f2864f05e20.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"863966df-dee5-47db-968a-7f2864f05e20","status":"Processing"}}
+
+=== [010519-7] status-863966df-dee5-47db-968a-7f2864f05e20
+time:    2026-12-07 01:05:20 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/863966df-dee5-47db-968a-7f2864f05e20' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.384153s   size: 140 bytes   file: responses/010519-7-status-863966df-dee5-47db-968a-7f2864f05e20.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"863966df-dee5-47db-968a-7f2864f05e20","status":"Processing"}}
+
+=== [010525-8] status-863966df-dee5-47db-968a-7f2864f05e20
+time:    2026-12-07 01:05:26 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/863966df-dee5-47db-968a-7f2864f05e20' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.309498s   size: 140 bytes   file: responses/010525-8-status-863966df-dee5-47db-968a-7f2864f05e20.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"863966df-dee5-47db-968a-7f2864f05e20","status":"Processing"}}
+
+=== [010531-9] status-863966df-dee5-47db-968a-7f2864f05e20
+time:    2026-12-07 01:05:33 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/863966df-dee5-47db-968a-7f2864f05e20' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.929562s   size: 17376 bytes   file: responses/010531-9-status-863966df-dee5-47db-968a-7f2864f05e20.json
+body:    {"error":false,"status_code":200,"message":"Completed","data":{"activity_id":"863966df-dee5-47db-968a-7f2864f05e20","status":"Completed","result":{"result_routing":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"score":10,"scores":[10],"label":"Fastest","selected":true,"distance_km":4.216,"duration_min":5.83,"thermal":{"mean_c":20.885,"time_weighted_c":20.882,"dist_weighted_c":20.897,"peak_c":21.12,"degree_minutes_above_threshold":0.0,"minutes_above_threshold":0.0,"threshold_c":32.0},"vs_fastest":{"distance_pct":0.0,"duration_pct":0.0,"duration_min_delta":0.0,"mean_temp_delta_c":0.0,"jaccard":1.0},"segment_temp_c":[21.12,21.12,21.12,21.12,21.12,21.12,21.12,21.12,21.1
+
+=== [010533-10] routing-docs-example-2026-10-19
+time:    2026-12-07 01:05:35 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/routing' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"origin":{"lat":40.7812,"lon":-73.9665},"destination":{"lat":40.7580,"lon":-73.9855},"departure_time":"2026-10-19T12:00:00Z"}'
+status:  HTTP 200   latency: 1.965174s   size: 138 bytes   file: responses/010533-10-routing-docs-example-2026-10-19.json
+body:    {"error":false,"status_code":200,"message":"Routing Submitted Successfully","data":{"activity_id":"d55b99fa-8307-4811-96c4-8130a67172cd"}}
+
+##### run started 2026-12-07 01:05:57 EET section=premium
+=== [010557-1] heat-intel-nyc
+time:    2026-12-07 01:05:59 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/heat_intelligence' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":40.7128,"longitude":-74.006,"temperature":82.4,"date":"2025-07-15","analysis":["environmental"]}'
+status:  HTTP 200   latency: 1.949258s   size: 148 bytes   file: responses/010557-1-heat-intel-nyc.json
+body:    {"error":false,"status_code":200,"message":"Heat Intelligence Submitted Successfully","data":{"activity_id":"d99853d4-7d9a-4b16-80f9-52f1ddfcba8e"}}
+
+=== [010559-2] status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e
+time:    2026-12-07 01:06:00 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/d99853d4-7d9a-4b16-80f9-52f1ddfcba8e' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.553114s   size: 140 bytes   file: responses/010559-2-status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"d99853d4-7d9a-4b16-80f9-52f1ddfcba8e","status":"Processing"}}
+
+=== [010605-3] status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e
+time:    2026-12-07 01:06:07 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/d99853d4-7d9a-4b16-80f9-52f1ddfcba8e' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.501654s   size: 140 bytes   file: responses/010605-3-status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"d99853d4-7d9a-4b16-80f9-52f1ddfcba8e","status":"Processing"}}
+
+=== [010612-4] status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e
+time:    2026-12-07 01:06:13 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/d99853d4-7d9a-4b16-80f9-52f1ddfcba8e' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.440389s   size: 140 bytes   file: responses/010612-4-status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"d99853d4-7d9a-4b16-80f9-52f1ddfcba8e","status":"Processing"}}
+
+=== [010618-5] status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e
+time:    2026-12-07 01:06:20 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/d99853d4-7d9a-4b16-80f9-52f1ddfcba8e' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.394868s   size: 140 bytes   file: responses/010618-5-status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"d99853d4-7d9a-4b16-80f9-52f1ddfcba8e","status":"Processing"}}
+
+=== [010625-6] status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e
+time:    2026-12-07 01:06:26 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/d99853d4-7d9a-4b16-80f9-52f1ddfcba8e' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.430099s   size: 140 bytes   file: responses/010625-6-status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"d99853d4-7d9a-4b16-80f9-52f1ddfcba8e","status":"Processing"}}
+
+=== [010631-7] status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e
+time:    2026-12-07 01:06:33 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/d99853d4-7d9a-4b16-80f9-52f1ddfcba8e' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.592046s   size: 140 bytes   file: responses/010631-7-status-d99853d4-7d9a-4b16-80f9-52f1ddfcba8e.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"d99853d4-7d9a-4b16-80f9-52f1ddfcba8e","status":"Processing"}}
+
+=== [010638-8] streetview-nyc
+time:    2026-12-07 01:06:40 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/streetview' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"latitude":40.7128,"longitude":-74.006,"vertical_angle":10,"horizontal_angle":90,"back_view":false}'
+status:  HTTP 200   latency: 2.283555s   size: 155 bytes   file: responses/010638-8-streetview-nyc.json
+body:    {"error":false,"status_code":200,"message":"Street View Segmentation Submitted Successfully","data":{"activity_id":"867d719e-cce3-46ee-a3ff-1c1afeda5d96"}}
+
+=== [010640-9] satellite-chicago
+time:    2026-12-07 01:06:42 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/satellite' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"sat":{"latitude":41.8463,"longitude":-87.7433},"date_time":{"start_date":"2025-07-15","start_time":"14:00","filter_type":1},"granularity":80}'
+status:  HTTP 200   latency: 1.822962s   size: 153 bytes   file: responses/010640-9-satellite-chicago.json
+body:    {"error":false,"status_code":200,"message":"Satellite Segmentation Submitted Successfully","data":{"activity_id":"bd86895d-f8e6-4cb2-8a61-457d5d8da148"}}
+
+=== [010642-10] status-bd86895d-f8e6-4cb2-8a61-457d5d8da148
+time:    2026-12-07 01:06:44 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/bd86895d-f8e6-4cb2-8a61-457d5d8da148' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 2.134437s   size: 140 bytes   file: responses/010642-10-status-bd86895d-f8e6-4cb2-8a61-457d5d8da148.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"bd86895d-f8e6-4cb2-8a61-457d5d8da148","status":"Processing"}}
+
+=== [010649-11] status-bd86895d-f8e6-4cb2-8a61-457d5d8da148
+time:    2026-12-07 01:06:50 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/bd86895d-f8e6-4cb2-8a61-457d5d8da148' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.389425s   size: 140 bytes   file: responses/010649-11-status-bd86895d-f8e6-4cb2-8a61-457d5d8da148.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"bd86895d-f8e6-4cb2-8a61-457d5d8da148","status":"Processing"}}
+
+=== [010655-12] status-bd86895d-f8e6-4cb2-8a61-457d5d8da148
+time:    2026-12-07 01:06:58 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/bd86895d-f8e6-4cb2-8a61-457d5d8da148' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 2.677375s   size: 440938 bytes   file: responses/010655-12-status-bd86895d-f8e6-4cb2-8a61-457d5d8da148.json
+body:    {"error":false,"status_code":200,"message":"Completed","data":{"activity_id":"bd86895d-f8e6-4cb2-8a61-457d5d8da148","status":"Completed","result":{"coordinates":{"latitude":"41.8463","longitude":"-87.7433"},"original_image":["iVBORw0KGgoAAAANSUhEUgAAAV4AAAFeCAMAAAD69YcoAAAC/VBMVEUNFQ4NFBISFQoUGA8ZGQ8TFRIUGhMUGRsZFxUcHBQbHBsfHyIcIRceIxseLD0hHhUgHhsiIBckIhkjKB8oJRsqKB8jIyIiKSQpJSEtKSQtKykkMyArMScrMikkOzMuNDAwLCYxLSozMCY0MC04NC46OC80MzI1OTE3PTs6NjQ8OTQ8PDs3PEIrQyssRDw7RyAzTDM3TD87Qzs3WTczTEM/REE7R0w/TEM7TFU3UEc7VUM7VUxBPTdCPjtCQDdCQDxIQj5DUDNDXTtUVDNeVDtcWj1jVTtkWj5EREJARUtESEZFSkhKRkJLSkRLS0tHWUdMUENNUE5FUltDXVRPVVFMVV5QTEVRTkhVVENUUUtVWUxZU01dWUdZXUxVVFFaVVJcWVVcXFpHVWNMWWNRWmRMY0NMY1VUZ0NeY0
+
+##### run started 2026-12-07 01:11:33 EET section=routing-time
+=== [011133-1] routing-nyc-2025-01-15T03:00:00Z
+time:    2026-12-07 01:11:35 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/routing' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"origin":{"lat":40.7812,"lon":-73.9665},"destination":{"lat":40.758,"lon":-73.9855},"departure_time":"2025-01-15T03:00:00Z"}'
+status:  HTTP 200   latency: 1.866062s   size: 138 bytes   file: responses/011133-1-routing-nyc-2025-01-15T03:00:00Z.json
+body:    {"error":false,"status_code":200,"message":"Routing Submitted Successfully","data":{"activity_id":"6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9"}}
+
+=== [011135-2] status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9
+time:    2026-12-07 01:11:37 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.506533s   size: 140 bytes   file: responses/011135-2-status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9","status":"Processing"}}
+
+=== [011142-3] status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9
+time:    2026-12-07 01:11:43 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.485232s   size: 140 bytes   file: responses/011142-3-status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9","status":"Processing"}}
+
+=== [011148-4] status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9
+time:    2026-12-07 01:11:50 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.584007s   size: 140 bytes   file: responses/011148-4-status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9","status":"Processing"}}
+
+=== [011155-5] status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9
+time:    2026-12-07 01:11:56 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.458189s   size: 140 bytes   file: responses/011155-5-status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9","status":"Processing"}}
+
+=== [011201-6] status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9
+time:    2026-12-07 01:12:03 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.354405s   size: 140 bytes   file: responses/011201-6-status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9","status":"Processing"}}
+
+=== [011208-7] status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9
+time:    2026-12-07 01:12:10 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 2.105392s   size: 17376 bytes   file: responses/011208-7-status-6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9.json
+body:    {"error":false,"status_code":200,"message":"Completed","data":{"activity_id":"6dcc5ce8-b9ad-4bb9-a537-b134cdaa36c9","status":"Completed","result":{"result_routing":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"score":10,"scores":[10],"label":"Fastest","selected":true,"distance_km":4.216,"duration_min":5.83,"thermal":{"mean_c":20.885,"time_weighted_c":20.882,"dist_weighted_c":20.897,"peak_c":21.12,"degree_minutes_above_threshold":0.0,"minutes_above_threshold":0.0,"threshold_c":32.0},"vs_fastest":{"distance_pct":0.0,"duration_pct":0.0,"duration_min_delta":0.0,"mean_temp_delta_c":0.0,"jaccard":1.0},"segment_temp_c":[21.12,21.12,21.12,21.12,21.12,21.12,21.12,21.12,21.1
+
+=== [011210-8] routing-nyc-2027-06-01T18:00:00Z
+time:    2026-12-07 01:12:12 EET
+command: curl -s -X POST 'https://api.fortyguard.com/v1/routing' -H 'api-key: $FG_API_KEY' -H 'Content-Type: application/json' -d '{"origin":{"lat":40.7812,"lon":-73.9665},"destination":{"lat":40.758,"lon":-73.9855},"departure_time":"2027-06-01T18:00:00Z"}'
+status:  HTTP 200   latency: 1.591131s   size: 138 bytes   file: responses/011210-8-routing-nyc-2027-06-01T18:00:00Z.json
+body:    {"error":false,"status_code":200,"message":"Routing Submitted Successfully","data":{"activity_id":"2e1ffe37-95cd-49a2-b5d1-aeaeed244891"}}
+
+=== [011212-9] status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891
+time:    2026-12-07 01:12:13 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/2e1ffe37-95cd-49a2-b5d1-aeaeed244891' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.489327s   size: 140 bytes   file: responses/011212-9-status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"2e1ffe37-95cd-49a2-b5d1-aeaeed244891","status":"Processing"}}
+
+=== [011218-10] status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891
+time:    2026-12-07 01:12:20 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/2e1ffe37-95cd-49a2-b5d1-aeaeed244891' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.458134s   size: 140 bytes   file: responses/011218-10-status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"2e1ffe37-95cd-49a2-b5d1-aeaeed244891","status":"Processing"}}
+
+=== [011225-11] status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891
+time:    2026-12-07 01:12:26 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/2e1ffe37-95cd-49a2-b5d1-aeaeed244891' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.599803s   size: 140 bytes   file: responses/011225-11-status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"2e1ffe37-95cd-49a2-b5d1-aeaeed244891","status":"Processing"}}
+
+=== [011231-12] status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891
+time:    2026-12-07 01:12:33 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/2e1ffe37-95cd-49a2-b5d1-aeaeed244891' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.414859s   size: 140 bytes   file: responses/011231-12-status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"2e1ffe37-95cd-49a2-b5d1-aeaeed244891","status":"Processing"}}
+
+=== [011238-13] status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891
+time:    2026-12-07 01:12:39 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/2e1ffe37-95cd-49a2-b5d1-aeaeed244891' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.336502s   size: 140 bytes   file: responses/011238-13-status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891.json
+body:    {"error":false,"status_code":200,"message":"Processing","data":{"activity_id":"2e1ffe37-95cd-49a2-b5d1-aeaeed244891","status":"Processing"}}
+
+=== [011244-14] status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891
+time:    2026-12-07 01:12:46 EET
+command: curl -s -X GET 'https://api.fortyguard.com/v1/status/2e1ffe37-95cd-49a2-b5d1-aeaeed244891' -H 'api-key: $FG_API_KEY'
+status:  HTTP 200   latency: 1.653665s   size: 17299 bytes   file: responses/011244-14-status-2e1ffe37-95cd-49a2-b5d1-aeaeed244891.json
+body:    {"error":false,"status_code":200,"message":"Completed","data":{"activity_id":"2e1ffe37-95cd-49a2-b5d1-aeaeed244891","status":"Completed","result":{"result_routing":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"score":10,"scores":[10],"label":"Fastest","selected":true,"distance_km":4.216,"duration_min":5.83,"thermal":{"mean_c":27.616,"time_weighted_c":27.604,"dist_weighted_c":27.627,"peak_c":27.94,"degree_minutes_above_threshold":0.0,"minutes_above_threshold":0.0,"threshold_c":32.0},"vs_fastest":{"distance_pct":0.0,"duration_pct":0.0,"duration_min_delta":0.0,"mean_temp_delta_c":0.0,"jaccard":1.0},"segment_temp_c":[27.92,27.92,27.92,27.92,27.92,27.92,27.92,27.92,27.9
+

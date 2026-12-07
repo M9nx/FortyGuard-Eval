@@ -1,0 +1,5 @@
+scheme https | host tos-dashboard-prod.s3.amazonaws.com | path ends data.pdf
+query param names ['X-Amz-Algorithm', 'X-Amz-Credential', 'X-Amz-Date', 'X-Amz-Expires', 'X-Amz-Signature', 'X-Amz-SignedHeaders']
+X-Amz-Date = 20261207T003947Z
+X-Amz-Expires = 600
+other result keys []

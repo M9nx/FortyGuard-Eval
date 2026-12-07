@@ -1,0 +1,36 @@
+== usage endpoint 200KB body (via file)
+{"error":true,"message":"Unable to fetch API key usage."}
+__HTTP 500 2.170844s
+
+== usage response top-level fields (values for PII check, key redacted)
+.api_key = None
+.subscription_id = sub_ds42ok3v1p
+.plan_details.plan_type = Premium
+.plan_details.cycle_type = One-Time
+.plan_details.subscription_start_date = Dec 06, 2026
+.plan_details.billing_period = Dec 06, 2026 – Jan 05, 2027
+.plan_details.active = True
+.plan_details.credits_reset_date = Jan 05, 2027
+.api_key_details.status = active
+.api_key_details.valid = True
+.api_key_details.expiry_date = 2027-01-05T22:59:30.637882Z
+.api_key_details.api_access_available = True
+.credit_summary.total_available_credits = 1000000
+.credit_summary.cycle_credits_used = 80120
+.credit_summary.cycle_remaining_credits = 919880
+.credit_summary.cycle_usage_percentage = 8.0
+.credit_summary.total_credits_used = 101120
+.credit_summary.total_remaining_credits = 898880
+.activity_breakdown [list len 6 ]
+.credits_by_product.api = 68780
+.credits_by_product.mcp = 11340
+.credits_by_product.unlabelled = 0
+.total_credits_used = 80120
+.billing_cycle.start_date = 2026-12-06T22:59:30.638291+00:00
+.billing_cycle.end_date = 2027-01-05T22:59:30.638291+00:00
+.billing_cycle.credits_reset_date = 2027-01-05T22:59:30.637882+00:00
+== rate-limit observation: 25 sequential cheap 404 status calls with own key
+ 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404 404
+no rate-limit headers
+== key format
+length 32 charset hex lowercase ≈ bits 128

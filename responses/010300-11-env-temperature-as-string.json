@@ -1,0 +1,1 @@
+{"error":true,"status_code":422,"message":"Field 'temperature' is invalid: Input should be a valid number, unable to parse string as a number","field":"temperature","detail":[{"type":"float_parsing","loc":["body","temperature"],"msg":"Input should be a valid number, unable to parse string as a number","input":"hot"}]}

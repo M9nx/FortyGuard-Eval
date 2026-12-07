@@ -1,0 +1,23 @@
+== playground heatmap status for MY OWN API heatmap id, no auth
+{"detail":"Activity not found"}
+HTTP 404 31B
+
+== playground env status for MY OWN id, no auth
+{"detail":"Activity not found"}
+HTTP 404 31B
+
+== playground submit without Turnstile (validation only, Cairo coords)
+{"detail":"Request not allowed"}
+HTTP 403
+
+== MCP read of MY OWN REST heatmap id (cross-surface, same key)
+200 2.38
+{"jsonrpc":"2.0","id":1,"result":{"content":[{"text":"{\"ok\":true,\"result\":{\"tool\":\"heatmap_read\",\"value\":{\"status\":\"completed\",\"heatmap_id\":\"2645daec-873c-45a1-bb9a-34335552f377\",\"temperature_unit\":\"celsius\",\"stats\":{\"temperature_stats\":{\"minimum_celsius\":31.887,\"maximum_celsius\":33.1424,\"mean_celsius\":32.255170666666665,\"standard_deviation_celsius\":0.41493863078978377}},\"mean_temperature_celsius\":32.255170666666665},\"heatmap_id\":\"2645daec-873c-45a1-bb9a-34335552f377\",\"activity_id\":\"2645daec-873c-45a1-bb9a-34335552f377\",\"evidence\":[],\"warnings\":[]},\"trace\":{\"trace_id\":\"123886affc72\",\"tool\":\"heatmap_read\",\"plan_type\":\"premi
+== REST status of MY OWN MCP heatmap id
+{"error":false,"status_code":200,"message":"Completed","data":{"activity_id":"08ec7429-f937-4525-a806-e0779dee29ce","status":"Completed","result":{"map_data":{"type":"FeatureCollection","features":[{"id":"0","type":"Feature","properties":{"tile_id":0,"average_temperature":38.8094,"min_temperature":3
+== REST status of MY OWN activity with NO key
+{"error":true,"status_code":401,"details":{"message":"Missing required 'api-key' header. Send your key in the 'api-key' request header."}} HTTP 401
+== Bearer header on REST (wrong scheme)
+{"error":true,"status_code":401,"details":{"message":"Missing required 'api-key' header. Send your key in the 'api-key' request header."}} HTTP 401
+== key in query string on REST
+{"error":true,"status_code":401,"details":{"message":"Missing required 'api-key' header. Send your key in the 'api-key' request header."}} HTTP 401

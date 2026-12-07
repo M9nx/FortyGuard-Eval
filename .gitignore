@@ -1,0 +1,14 @@
+# secrets
+credentials.txt
+
+# python / build leftovers
+.pdfvenv/
+__pycache__/
+*.pyc
+
+# PDF build intermediates
+*.html
+!docs/*.html
+build_feedback_pdf.py
+build_final_pdf.py
+build_md_pdf.py

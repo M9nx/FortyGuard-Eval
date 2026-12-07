@@ -1,0 +1,31 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"result\":{\"tool\":\"temperature_routing_read\",\"value\":{\"status\":\"processing\",\"activity_id\":\"4236aea7-2e48-4abc-a18f-747dc3fdb6b6\"},\"activity_id\":\"4236aea7-2e48-4abc-a18f-747dc3fdb6b6\",\"evidence\":[],\"warnings\":[]},\"trace\":{\"trace_id\":\"a120ce22dd08\",\"tool\":\"temperature_routing_read\",\"plan_type\":\"premium\",\"decision\":\"allow\",\"status\":\"ok\",\"latency_ms\":634,\"cost_credits\":0}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "result": {
+      "tool": "temperature_routing_read",
+      "value": {
+        "status": "processing",
+        "activity_id": "4236aea7-2e48-4abc-a18f-747dc3fdb6b6"
+      },
+      "activity_id": "4236aea7-2e48-4abc-a18f-747dc3fdb6b6",
+      "evidence": [],
+      "warnings": []
+    },
+    "trace": {
+      "trace_id": "a120ce22dd08",
+      "tool": "temperature_routing_read",
+      "plan_type": "premium",
+      "decision": "allow",
+      "status": "ok",
+      "latency_ms": 634,
+      "cost_credits": 0
+    }
+  },
+  "isError": false
+}

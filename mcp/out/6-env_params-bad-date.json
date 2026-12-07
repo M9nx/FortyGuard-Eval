@@ -1,0 +1,28 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"error\":{\"category\":\"invalid_input\",\"message\":\"The request input is invalid.\",\"retriable\":false,\"field\":\"date_time.start_date\"},\"trace\":{\"trace_id\":\"81083bbd9646\",\"tool\":\"env_params\",\"plan_type\":\"premium\",\"decision\":\"allow\",\"status\":\"error\",\"latency_ms\":0,\"error\":\"invalid_input\"},\"message\":\"The request input is invalid.\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "error": {
+      "category": "invalid_input",
+      "message": "The request input is invalid.",
+      "retriable": false,
+      "field": "date_time.start_date"
+    },
+    "trace": {
+      "trace_id": "81083bbd9646",
+      "tool": "env_params",
+      "plan_type": "premium",
+      "decision": "allow",
+      "status": "error",
+      "latency_ms": 0,
+      "error": "invalid_input"
+    },
+    "message": "The request input is invalid."
+  },
+  "isError": true
+}

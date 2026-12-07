@@ -1,0 +1,2 @@
+200 1.73
+{"jsonrpc":"2.0","id":1,"result":{"contents":[{"mimeType":"text/plain","text":"{\"plausibility_bounds_c\": [-15, 60], \"note\": \"Implausible temperatures are flagged in result.warnings and never asserted as fact. Read and routing results retain only their canonical bounded fields.\"}","uri":"fortyguard://data-quality"}]}}

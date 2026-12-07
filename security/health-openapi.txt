@@ -1,0 +1,23 @@
+== https://api.fortyguard.com/health
+{"error":false,"status_code":200,"message":"API is healthy","data":{"status":"ok","version":"1.0.1-beta","mode":"PROD"}}
+== https://tos-playground-api.fortyguard.com/health
+{"status":"ok","service":"tOS-playground-api"}
+== https://tos-mcp.app.fortyguard.com/health
+{"status":"ok","transport":"streamable-http","tools":11}
+== https://tos-mcp.app.fortyguard.com/.well-known/oauth-protected-resource/mcp
+{"resource":"https://tos-mcp.app.fortyguard.com/mcp","authorization_servers":["https://dev-k5iak2wdgpsmgyli.us.auth0.com/"],"scopes_supported":["analysis:run","analysis:read"],"bearer_methods_supported":["header"]}
+info {'title': 'FortyGuard API Playground', 'version': '0.1.0'}
+GET /health | Health | params: [] | body: []
+GET /ready | Ready | params: [] | body: []
+POST /playground/heatmap | Submit Heatmap | params: [] | body: ['application/json']
+POST /playground/env-params | Submit Env Params | params: [] | body: ['application/json']
+GET /playground/heatmap/{activity_id}/status | Heatmap Status | params: ['activity_id'] | body: []
+GET /playground/env-params/{activity_id}/status | Env Params Status | params: ['activity_id'] | body: []
+POST /playground/satellite | Submit Satellite | params: [] | body: ['application/json']
+GET /playground/satellite/{activity_id}/status | Satellite Status | params: ['activity_id'] | body: []
+POST /playground/streetview | Submit Streetview | params: [] | body: ['application/json']
+GET /playground/streetview/{activity_id}/status | Streetview Status | params: ['activity_id'] | body: []
+POST /playground/routing | Submit Routing | params: [] | body: ['application/json']
+GET /playground/routing/{activity_id}/status | Routing Status | params: ['activity_id'] | body: []
+POST /playground/session | Bootstrap Session | params: [] | body: []
+schemas ['DateTimeRange', 'EnvParamsRequest', 'HTTPValidationError', 'HeatmapSubmitRequest', 'RoutingPoint', 'RoutingRequest', 'SatellitePoint', 'SatelliteRequest', 'StreetViewRequest', 'ValidationError']

@@ -1,0 +1,28 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"error\":{\"category\":\"denied\",\"message\":\"Activity not found or unavailable to this account. Check the activity ID and try again.\",\"retriable\":false,\"code\":\"ACTIVITY_UNAVAILABLE\"},\"trace\":{\"trace_id\":\"aa16bb86b355\",\"tool\":\"temperature_routing_read\",\"plan_type\":\"premium\",\"decision\":\"allow\",\"status\":\"denied\",\"latency_ms\":370,\"error\":\"denied\"},\"message\":\"Activity not found or unavailable to this account. Check the activity ID and try again.\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "error": {
+      "category": "denied",
+      "message": "Activity not found or unavailable to this account. Check the activity ID and try again.",
+      "retriable": false,
+      "code": "ACTIVITY_UNAVAILABLE"
+    },
+    "trace": {
+      "trace_id": "aa16bb86b355",
+      "tool": "temperature_routing_read",
+      "plan_type": "premium",
+      "decision": "allow",
+      "status": "denied",
+      "latency_ms": 370,
+      "error": "denied"
+    },
+    "message": "Activity not found or unavailable to this account. Check the activity ID and try again."
+  },
+  "isError": true
+}
